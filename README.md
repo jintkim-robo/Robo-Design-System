@@ -12,6 +12,10 @@ See [skill usage and QA](skills/README.md). The Presentation OS below remains au
 
 For **interactive 3D mechanical explainers, exploded views and training simulations**, use [Robo 3D Teardown](skills/robo-3d-teardown/SKILL.md). It adapts the reference-first workflow of [elvarofficial/teardown](https://github.com/elvarofficial/teardown) to Robo's existing light/dark brand tokens and QA. A pinned upstream runtime is fetched only during optional CI/local builds and bundled into an **offline interactive 3D demo**; the third-party source itself is **not vendored**. Use `npm run 3d:build` and `npm run 3d:qa` with an authorized reviewed upstream checkout (see the [demo README](skills/robo-3d-teardown/demo/README.md)). GitHub Actions uploads the HTML and screenshots.
 
+## Video — narrated shorts
+
+For **short videos with Japanese narration and subtitles** (9:16 or 16:9, light or dark, any of the four brands), use [`video/`](video/README.md). Colours come from the built tokens (`dist/tokens.json`) and logos from `assets/logos/manifest.json`, so a video matches the web CSS and slides. Preview every scene in seconds with `npm run video:preview`; CI renders 4 brands × 2 themes × 2 formats.
+
 ## Story-first Presentation OS
 
 The Presentation OS now separates **reasoning**, **composition**, **rendering**, and **brand expression**.

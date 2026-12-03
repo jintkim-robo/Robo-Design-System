@@ -48,7 +48,11 @@
     "3d:themes:test": "node --test skills/robo-3d-teardown/scripts/export-theme.test.mjs",
     "3d:test": "node --test skills/robo-3d-teardown/scripts/*.test.mjs skills/robo-3d-teardown/demo/model.test.mjs",
     "3d:build": "node skills/robo-3d-teardown/scripts/build-demo.mjs",
-    "3d:qa": "node skills/robo-3d-teardown/scripts/qa-demo.mjs"
+    "3d:qa": "node skills/robo-3d-teardown/scripts/qa-demo.mjs",
+    "video:test": "npm run tokens && python3 -m pytest -q video/tests",
+    "video:preview": "RVG_PREVIEW=1 bash video/run.sh",
+    "video:preview:landscape": "RVG_PREVIEW=1 RVG_FORMAT=landscape bash video/run.sh",
+    "video:build": "bash video/run.sh"
   },
   "dependencies": {
     "pptxgenjs": "4.0.1"
