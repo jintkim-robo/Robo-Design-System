@@ -1,0 +1,75 @@
+[
+  {
+    "scene": "title",
+    "label": "Robo Co-op",
+    "title": "人とAIが、一緒に働く",
+    "subtitle": "Human−Machine Cooperative OS",
+    "statuses": ["learn", "build", "share"],
+    "lines": [
+      { "sub": "Robo Co-opは", "tts": "ロボコープは" },
+      { "sub": "人とAIが一緒に働く" },
+      { "sub": "協同組合です" }
+    ]
+  },
+  {
+    "scene": "flow",
+    "label": "PILLARS",
+    "title": "活動の柱は3つ",
+    "rows": [
+      { "step": "LEARN", "text": "変化を学ぶ", "status": "learn" },
+      { "step": "BUILD", "text": "仕組みをつくる", "status": "build" },
+      { "step": "SHARE", "text": "成果を分かち合う", "status": "share" }
+    ],
+    "lines": [
+      { "sub": "活動の柱は3つです" },
+      { "sub": "学ぶ、つくる、分かち合う" }
+    ]
+  },
+  {
+    "scene": "step",
+    "step": "STEP 1",
+    "title": "変化を学ぶ",
+    "note": "いま何が変わっているかを知る",
+    "status": "learn",
+    "lines": [
+      { "sub": "まず、変化を学びます" },
+      { "sub": "新しい道具を試します" }
+    ]
+  },
+  {
+    "scene": "step",
+    "step": "STEP 2",
+    "title": "仕組みをつくる",
+    "note": "あるべき仕組みを、AIと一緒に",
+    "status": "build",
+    "lines": [
+      { "sub": "次に、仕組みをつくります" },
+      { "sub": "AIエージェントと一緒にです", "tts": "エーアイエージェントと一緒にです" }
+    ]
+  },
+  {
+    "scene": "step",
+    "step": "STEP 3",
+    "title": "成果を分かち合う",
+    "note": "つくったものは、メンバーみんなのもの",
+    "status": "share",
+    "lines": [
+      { "sub": "最後に、分かち合います" },
+      { "sub": "成果はメンバーのものです" }
+    ]
+  },
+  {
+    "scene": "end",
+    "label": "まとめ",
+    "rows": [
+      { "status": "learn", "text": "変化を学ぶ" },
+      { "status": "build", "text": "仕組みをつくる" },
+      { "status": "share", "text": "成果を分かち合う" }
+    ],
+    "note": "Updating Humanity through Solidarity.",
+    "lines": [
+      { "sub": "学ぶ、つくる、分かち合う" },
+      { "sub": "一緒に始めましょう" }
+    ]
+  }
+]

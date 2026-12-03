@@ -1,0 +1,33 @@
+{
+  "brand": "robo-coop",
+  "theme": "light",
+  "format": "portrait",
+  "$comment": "Paths are relative to this file. brand: robo-coop / robo-lab / robo-university / coop-lab. Colours can be a token reference ({theme.success-text}, {palette.sync-cyan}) or #RRGGBB.",
+  "tokens": "../dist/tokens.json",
+  "logos": "../assets/logos/manifest.json",
+  "logo_lockup": "horizontal",
+  "fonts": {
+    "bold": [
+      "fonts/NotoSansJP-Bold.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+      "C:/Windows/Fonts/YuGothB.ttc"
+    ],
+    "regular": [
+      "fonts/NotoSansJP-Regular.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
+      "C:/Windows/Fonts/YuGothR.ttc"
+    ]
+  },
+  "statuses": {
+    "learn": { "label": "学ぶ", "color": "{theme.accent-text}" },
+    "build": { "label": "つくる", "color": "{theme.warning-text}" },
+    "share": { "label": "分かち合う", "color": "{theme.success-text}" }
+  },
+  "script": "examples/robo-coop-intro.json",
+  "shots_dir": "shots",
+  "out": "out/robo-coop-intro.mp4",
+  "voice": "ja-JP-NanamiNeural",
+  "rate": "+15%"
+}
