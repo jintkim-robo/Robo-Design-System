@@ -160,6 +160,45 @@
       }
     },
     {
+      "id": "robo-lab-light",
+      "brand": "robo-lab",
+      "label": "Robo Lab / Light Blue",
+      "mode": "core",
+      "scheme": "light",
+      "fit": "Client proposals, discussion papers, IT sales and partner decks, and monthly client reports. Default for client-facing Robo Lab and Robo Co-op IT documents.",
+      "visual": {
+        "bg": "F6FAFE",
+        "surface": "FFFFFF",
+        "surface2": "EAF4FC",
+        "text": "20305B",
+        "muted": "506783",
+        "border": "B7CCDE",
+        "primary": "007DD1",
+        "accent": "65B2F5",
+        "accent2": "D15C34",
+        "danger": "D15C34",
+        "success": "168A83",
+        "warning": "B7791F"
+      },
+      "composition": {
+        "titleScale": 1,
+        "panelShape": "square",
+        "panelStyle": "rule",
+        "borderWidth": 0.75,
+        "ruleWidth": 0.75,
+        "density": "balanced"
+      },
+      "features": {
+        "motif": "lab-light",
+        "headerStyle": "lab-tag",
+        "codeHeader": true,
+        "terminal": false,
+        "gridOpacity": 0,
+        "scanOpacity": 0,
+        "logo": "generator/assets/robo-lab-mark.png"
+      }
+    },
+    {
       "id": "coop-lab-core",
       "brand": "coop-lab",
       "label": "Co-op Lab / Core",

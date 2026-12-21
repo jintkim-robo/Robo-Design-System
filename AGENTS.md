@@ -137,10 +137,13 @@ A deck's `meta.brand` must match the selected variant's brand. Do not use one br
 | `robo-coop-dark` | `robo-coop` | expressive | dark | Keynotes, operating-system narratives, human-machine cooperation, and high-contrast event decks. |
 | `robo-lab-core` | `robo-lab` | core | dark | AI systems, product architecture, automation, technical strategy, prototypes, and client demos. |
 | `robo-lab-cyber` | `robo-lab` | expressive | dark | Flagship AI demos, agent systems, experimental launches, technical keynotes, and future-facing product narratives. |
+| `robo-lab-light` | `robo-lab` | core | light | Client proposals, discussion papers, IT sales and partner decks, and monthly client reports. Default for client-facing Robo Lab and Robo Co-op IT documents. |
 | `coop-lab-core` | `coop-lab` | core | light | Venture building, entrepreneurship programs, ecosystem partnerships, funding, and cooperative business models. |
 | `coop-lab-hack` | `coop-lab` | expressive | dark | Manifestos, startup events, new ownership concepts, experimental venture launches, and provocative strategy. |
 | `robo-university-core` | `robo-university` | core | light | Training, curriculum, cohort learning, capability building, learning outcomes, and education partnerships. |
 | `robo-university-explore` | `robo-university` | expressive | dark | Learning launches, explorative workshops, future-skills narratives, community learning, and experimental education. |
+
+**Default for client-facing work:** proposals, discussion papers, IT sales decks and client reports for Robo Lab or Robo Co-op IT deals use `robo-lab-light` (see `visual-systems/robo-lab.md` → Light Blue). Use the dark Robo Lab variants for demos, keynotes and internal technical talks.
 
 ## Brand grammar
 ### Robo Co-op
@@ -154,7 +157,7 @@ A deck's `meta.brand` must match the selected variant's brand. Do not use one br
 **Tagline:** Work Together — Pioneering Systemic Lab
 **Essence:** An applied systems lab where emerging technology becomes real-world infrastructure and systemic change.
 **Use:** system grid, trace lines, module IDs, status notation, blue/cyan signal, measured cyberpunk energy.
-**Principles:** Make system structure visible. Use technical notation only when it carries meaning. Core mode is precise and restrained; Cyber mode adds scan, trace, glow-like contrast, and sharper system framing. Cyberpunk is a spice, not a costume: no gratuitous neon or fictional code.
+**Principles:** Make system structure visible. Use technical notation only when it carries meaning. Core mode is precise and restrained; Cyber mode adds scan, trace, glow-like contrast, and sharper system framing. Cyberpunk is a spice, not a costume: no gratuitous neon or fictional code. Light Blue mode (robo-lab-light) is the default for client-facing proposals and reports: ice-blue page, Midnight Blue text, Primary blue signal, hairline rules and numbered rings instead of filled boxes, Tech Orange only for a single emphasis.
 **Avoid:** Kakao imitation, generic hacker green, neon overload, fake terminal text, sci-fi decoration without system meaning.
 
 ### Co-op Lab

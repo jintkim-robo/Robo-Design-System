@@ -54,3 +54,14 @@ Cyber mode is intentionally a little cyberpunk:
 - Tech Orange interruption
 
 Avoid neon overload, hacker-green clichés, fake code, gratuitous glow, and borrowed visual identity from other brands.
+
+## Light Blue mode (`robo-lab-light`)
+
+The client-facing variant swaps the `// ROBO_LAB · SECTION · NN` header for a frame:
+
+- `<tag/>` top-left (mono, bold, Primary) — set per slide with `slide.tag`, defaults to the section
+- `ROBO LAB` + mark top-right
+- hairline rules top and bottom
+- footer `NN / SECTION` · `meta.footer / meta.date` · `NN / TOTAL`
+
+No grid, no terminal styling. Structure is shown with rules, numbered rings and alignment rather than boxes. Full spec: `../../visual-systems/robo-lab.md`.
