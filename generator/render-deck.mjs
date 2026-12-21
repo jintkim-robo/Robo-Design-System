@@ -38,7 +38,7 @@ const theme = loadTheme(deck.meta);
 deck.slides.forEach((spec, index) => {
   const slide = pptx.addSlide();
   const renderer = RENDERERS[spec.type];
-  renderer({ pptx, slide, spec, index, theme, meta: deck.meta });
+  renderer({ pptx, slide, spec, index, theme, meta: deck.meta, total: deck.slides.length });
 });
 
 await pptx.writeFile({ fileName: output });

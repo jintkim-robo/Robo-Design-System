@@ -34,6 +34,8 @@ See `components/tech.md`.
 
 Robo Lab Core is the normal system/AI mode. Robo Lab Cyber is the more expressive option: a measured cyberpunk treatment with grids, traces, corner brackets, and high-contrast system notation.
 
+Robo Lab Light Blue (`robo-lab-light`) is the default for client-facing proposals, discussion papers and client reports: an ice-blue page, `<tag/>` header, hairline rules and numbered rings. See `../visual-systems/robo-lab.md` and the example `../generator/examples/robo-lab-light-proposal.json`.
+
 ## Taste
 
 Taste axes remain useful for authoring, but the canonical output is a brand-owned variant from `../contracts/variants.json`.

@@ -71,6 +71,8 @@ function generate() {
     "|---|---|---|---|---|",
     ...variants.variants.map(v=>`| \`${v.id}\` | \`${v.brand}\` | ${v.mode} | ${v.scheme} | ${v.fit} |`),
     "",
+    "**Default for client-facing work:** proposals, discussion papers, IT sales decks and client reports for Robo Lab or Robo Co-op IT deals use `robo-lab-light` (see `visual-systems/robo-lab.md` → Light Blue). Use the dark Robo Lab variants for demos, keynotes and internal technical talks.",
+    "",
     "## Brand grammar",
     ...brands.brands.flatMap(b=>[
       `### ${b.name}`,

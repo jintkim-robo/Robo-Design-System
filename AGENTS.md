@@ -64,7 +64,7 @@ Archetypes guide reasoning and composition. They do not replace the renderer con
 | `01` | `decide` | Section / navigation | `cover`, `statement` |
 | `02` | `decide` | Executive decision summary | `statement`, `comparison` |
 | `03` | `decide` | Decision close | `statement`, `process` |
-| `04` | `decide` | Repeatable catalog | `comparison` |
+| `04` | `decide` | Repeatable catalog | `comparison`, `table` |
 | `05` | `decide` | KPI timeline | `metrics`, `process` |
 | `06` | `decide` | Priority bubble map | `comparison`, `metrics` |
 | `07` | `decompose` | Waterfall bridge | `metrics`, `process` |
@@ -75,16 +75,16 @@ Archetypes guide reasoning and composition. They do not replace the renderer con
 | `12` | `decompose` | Formula driver tree | `architecture`, `metrics` |
 | `13` | `decompose` | Active vs waiting band | `metrics`, `comparison` |
 | `46` | `decompose` | Vertical issue tree | `architecture` |
-| `14` | `compare` | Aligned small multiples | `comparison`, `metrics` |
+| `14` | `compare` | Aligned small multiples | `comparison`, `metrics`, `chart` |
 | `15` | `compare` | Shared-process comparison | `comparison`, `process` |
-| `16` | `compare` | Common-scale structure | `comparison` |
+| `16` | `compare` | Common-scale structure | `comparison`, `chart` |
 | `17` | `compare` | Mirrored flow | `comparison`, `process` |
 | `18` | `compare` | Mirrored organization | `comparison`, `architecture` |
 | `19` | `compare` | Risk footprint map | `comparison`, `metrics` |
-| `45` | `compare` | Evidence-to-implication table | `comparison`, `statement` |
+| `45` | `compare` | Evidence-to-implication table | `comparison`, `statement`, `table` |
 | `20` | `change` | Anchored before / after | `comparison` |
 | `21` | `change` | Area recomposition | `comparison`, `metrics` |
-| `22` | `change` | Assumption shift table | `comparison`, `statement` |
+| `22` | `change` | Assumption shift table | `comparison`, `statement`, `table` |
 | `23` | `relationship` | Area-efficiency map | `metrics`, `comparison` |
 | `24` | `relationship` | Quantitative area grid | `metrics`, `comparison` |
 | `25` | `relationship` | Trajectory scatter | `metrics` |
@@ -137,10 +137,13 @@ A deck's `meta.brand` must match the selected variant's brand. Do not use one br
 | `robo-coop-dark` | `robo-coop` | expressive | dark | Keynotes, operating-system narratives, human-machine cooperation, and high-contrast event decks. |
 | `robo-lab-core` | `robo-lab` | core | dark | AI systems, product architecture, automation, technical strategy, prototypes, and client demos. |
 | `robo-lab-cyber` | `robo-lab` | expressive | dark | Flagship AI demos, agent systems, experimental launches, technical keynotes, and future-facing product narratives. |
+| `robo-lab-light` | `robo-lab` | core | light | Client proposals, discussion papers, IT sales and partner decks, and monthly client reports. Default for client-facing Robo Lab and Robo Co-op IT documents. |
 | `coop-lab-core` | `coop-lab` | core | light | Venture building, entrepreneurship programs, ecosystem partnerships, funding, and cooperative business models. |
 | `coop-lab-hack` | `coop-lab` | expressive | dark | Manifestos, startup events, new ownership concepts, experimental venture launches, and provocative strategy. |
 | `robo-university-core` | `robo-university` | core | light | Training, curriculum, cohort learning, capability building, learning outcomes, and education partnerships. |
 | `robo-university-explore` | `robo-university` | expressive | dark | Learning launches, explorative workshops, future-skills narratives, community learning, and experimental education. |
+
+**Default for client-facing work:** proposals, discussion papers, IT sales decks and client reports for Robo Lab or Robo Co-op IT deals use `robo-lab-light` (see `visual-systems/robo-lab.md` → Light Blue). Use the dark Robo Lab variants for demos, keynotes and internal technical talks.
 
 ## Brand grammar
 ### Robo Co-op
@@ -154,7 +157,7 @@ A deck's `meta.brand` must match the selected variant's brand. Do not use one br
 **Tagline:** Work Together — Pioneering Systemic Lab
 **Essence:** An applied systems lab where emerging technology becomes real-world infrastructure and systemic change.
 **Use:** system grid, trace lines, module IDs, status notation, blue/cyan signal, measured cyberpunk energy.
-**Principles:** Make system structure visible. Use technical notation only when it carries meaning. Core mode is precise and restrained; Cyber mode adds scan, trace, glow-like contrast, and sharper system framing. Cyberpunk is a spice, not a costume: no gratuitous neon or fictional code.
+**Principles:** Make system structure visible. Use technical notation only when it carries meaning. Core mode is precise and restrained; Cyber mode adds scan, trace, glow-like contrast, and sharper system framing. Cyberpunk is a spice, not a costume: no gratuitous neon or fictional code. Light Blue mode (robo-lab-light) is the default for client-facing proposals and reports: ice-blue page, Midnight Blue text, Primary blue signal, hairline rules and numbered rings instead of filled boxes, Tech Orange only for a single emphasis.
 **Avoid:** Kakao imitation, generic hacker green, neon overload, fake terminal text, sci-fi decoration without system meaning.
 
 ### Co-op Lab
@@ -181,6 +184,8 @@ A deck's `meta.brand` must match the selected variant's brand. Do not use one br
 | `process` | How does the work move from start to finish? | workflow; implementation; operating model; roadmap with ordered stages | title, steps |
 | `architecture` | What connects to what? | system architecture; agent workflow; data flow; operating stack | title, layers |
 | `demo` | What should the audience notice during the demo? | AI demo; agent run; automation walkthrough; product flow | title, steps, screen |
+| `table` | How do the items compare across the same attributes? | evidence-to-implication tables; assumption lists; option scoring; scope and responsibility tables | title, columns, rows |
+| `chart` | What does the data show, and which value matters? | ranking; before/after values; share of time or cost; gap to target | title, chart |
 
 ## Components
 | Component | Purpose | Constraints |

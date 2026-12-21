@@ -1,6 +1,14 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 const FONT_LATIN = "Roboto";
 const FONT_JA = "Noto Sans JP";
 const FONT_MONO = "Roboto Mono";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+const isLabLight = (theme) => theme.headerStyle === "lab-tag";
+const pad2 = (n) => String(n).padStart(2, "0");
+const toTag = (v) => String(v || "deck").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "deck";
 
 function addText(slide, text, opts, meta) {
   slide.addText(String(text ?? ""), {
@@ -60,9 +68,49 @@ function headerText(spec, index, theme, meta) {
   return `ROBO CO-OP / SUPPORT TOGETHER / ${section} / ${page}`;
 }
 
-function addBase(pptx, slide, spec, index, theme, meta, isCover = false) {
+// Robo Lab light-blue chrome: <tag/> top-left, ROBO LAB + mark top-right,
+// hairline rules top and bottom, three-part footer (section / deck label / page count).
+function addLabLightChrome(pptx, slide, spec, index, theme, meta, total, tag) {
+  addText(slide, `<${tag}/>`, {
+    x: 0.55, y: 0.27, w: 8.0, h: 0.25,
+    fontFace: FONT_MONO, fontSize: 10, bold: true, color: theme.primary
+  }, meta);
+  addText(slide, "ROBO LAB", {
+    x: 10.42, y: 0.27, w: 1.85, h: 0.25,
+    fontSize: 10, bold: true, color: theme.text, align: "right", charSpacing: 1
+  }, meta);
+  if (theme.logo) slide.addImage({ path: path.join(ROOT, theme.logo), x: 12.38, y: 0.17, w: 0.4, h: 0.4 });
+  slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 0.78, w: 12.23, h: 0, line: { color: theme.border, width: theme.ruleWidth || 0.75 } });
+  slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 7.04, w: 12.23, h: 0, line: { color: theme.border, width: theme.ruleWidth || 0.75 } });
+  const page = pad2(index + 1);
+  const section = String(spec.section || (index === 0 ? "COVER" : "DECK")).toUpperCase();
+  addText(slide, `${page} / ${section}`, {
+    x: 0.55, y: 7.14, w: 5.4, h: 0.19, fontSize: 8.7, color: theme.primary
+  }, meta);
+  const label = [meta.footer || meta.title, meta.date].filter(Boolean).join(" / ");
+  addText(slide, label, {
+    x: 6.2, y: 7.14, w: 5.55, h: 0.19, fontSize: 8, color: meta.internal ? theme.accent2 : theme.muted, align: "right", fit: "shrink"
+  }, meta);
+  addText(slide, `${page} / ${pad2(total || index + 1)}`, {
+    x: 11.98, y: 7.14, w: 0.8, h: 0.19, fontFace: FONT_MONO, fontSize: 8.7, color: theme.muted, align: "right"
+  }, meta);
+}
+
+function addBase(pptx, slide, spec, index, theme, meta, isCover = false, total = 0) {
   slide.background = { color: theme.bg };
   addBrandMotif(pptx, slide, theme);
+  if (isLabLight(theme)) {
+    addLabLightChrome(pptx, slide, spec, index, theme, meta, total, spec.tag || (isCover ? "robo_lab" : toTag(spec.section)));
+    if (isCover) return;
+    addText(slide, spec.title, {
+      x: 0.55, y: 0.98, w: 12.2, h: 0.68,
+      fontSize: spec.title.length > 60 ? 24 : 28, bold: true, color: theme.text, valign: "mid", fit: "shrink"
+    }, meta);
+    if (spec.source) addText(slide, `SOURCE · ${spec.source}`, {
+      x: 0.55, y: 6.78, w: 12.2, h: 0.18, fontFace: FONT_MONO, fontSize: 7.5, color: theme.muted
+    }, meta);
+    return;
+  }
   if (isCover) return;
 
   addText(slide, headerText(spec, index, theme, meta), {
@@ -95,7 +143,13 @@ function addBase(pptx, slide, spec, index, theme, meta, isCover = false) {
   }, meta);
 }
 
-function panel(slide, pptx, theme, x, y, w, h, fill = theme.surface) {
+function panel(slide, pptx, theme, x, y, w, h, fill = theme.surface, opts = {}) {
+  // Light-blue Robo Lab prefers rules over boxes: a hairline with a short primary lead.
+  if (theme.panelStyle === "rule" && !opts.box) {
+    slide.addShape(pptx.ShapeType.line, { x, y, w, h: 0, line: { color: theme.border, width: theme.ruleWidth || 0.75 } });
+    slide.addShape(pptx.ShapeType.line, { x, y, w: Math.min(0.6, w), h: 0, line: { color: theme.primary, width: 2 } });
+    return;
+  }
   if (theme.motif === "collective-blocks" || theme.motif === "hack-editorial") {
     slide.addShape(pptx.ShapeType.rect, {
       x: x + 0.06, y: y + 0.07, w, h,
@@ -122,8 +176,9 @@ function bulletText(items = []) {
   return items.map((v, i) => ({ text: String(v), options: { bullet: { indent: 12 }, breakLine: i < items.length - 1 } }));
 }
 
-export function renderCover({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta, true);
+export function renderCover({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, true, total);
+  if (isLabLight(theme)) return renderLabLightCover({ pptx, slide, spec, theme, meta });
   const label =
     theme.brand === "robo-lab" ? (theme.mode === "expressive" ? "// ROBO_LAB · EXPERIMENTAL_SYSTEM" : "// ROBO_LAB · SYSTEMIC_LAB") :
     theme.brand === "coop-lab" ? (theme.mode === "expressive" ? "CO-OP LAB // LET'S HACK CAPITALISM" : "CO-OP LAB // STARTUP TOGETHER") :
@@ -152,8 +207,26 @@ export function renderCover({ pptx, slide, spec, index, theme, meta }) {
   }, meta);
 }
 
-export function renderStatement({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta);
+function renderLabLightCover({ pptx, slide, spec, theme, meta }) {
+  addText(slide, meta.eyebrow || "ROBO LAB · PIONEERING SYSTEMIC LAB", {
+    x: 0.72, y: 1.55, w: 9.0, h: 0.28,
+    fontFace: FONT_MONO, fontSize: 10.5, color: theme.primary, charSpacing: 1.2
+  }, meta);
+  addText(slide, spec.title, {
+    x: 0.72, y: 2.0, w: 11.0, h: 1.6,
+    fontSize: spec.title.length > 48 ? 34 : 40, bold: true, color: theme.text, valign: "top", fit: "shrink"
+  }, meta);
+  if (spec.subtitle || meta.subtitle) addText(slide, spec.subtitle || meta.subtitle, {
+    x: 0.74, y: 3.75, w: 9.6, h: 0.7, fontSize: 17, color: theme.muted, fit: "shrink"
+  }, meta);
+  slide.addShape(pptx.ShapeType.line, { x: 0.74, y: 5.55, w: 3.15, h: 0, line: { color: theme.primary, width: 3 } });
+  addText(slide, [meta.author || "Robo Lab", meta.date].filter(Boolean).join("  ·  "), {
+    x: 0.74, y: 5.78, w: 8.0, h: 0.28, fontFace: FONT_MONO, fontSize: 10, color: theme.muted
+  }, meta);
+}
+
+export function renderStatement({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
   panel(slide, pptx, theme, 0.58, 1.72, 7.52, 4.65, theme.surface);
   addText(slide, spec.body || spec.subtitle || "", {
     x: 0.95, y: 2.12, w: 6.82, h: 2.25,
@@ -169,8 +242,8 @@ export function renderStatement({ pptx, slide, spec, index, theme, meta }) {
   }, meta);
 }
 
-export function renderMetrics({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta);
+export function renderMetrics({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
   const items = spec.metrics.slice(0, 4);
   const gap = 0.24;
   const w = (12.15 - gap * (items.length - 1)) / items.length;
@@ -183,8 +256,8 @@ export function renderMetrics({ pptx, slide, spec, index, theme, meta }) {
   });
 }
 
-export function renderComparison({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta);
+export function renderComparison({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
   const cols = spec.columns.slice(0, 3);
   const gap = 0.25;
   const w = (12.15 - gap * (cols.length - 1)) / cols.length;
@@ -200,21 +273,28 @@ export function renderComparison({ pptx, slide, spec, index, theme, meta }) {
   });
 }
 
-export function renderProcess({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta);
+export function renderProcess({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
   const steps = spec.steps.slice(0, 6);
   const w = 11.9 / steps.length;
   steps.forEach((s, i) => {
     const x = 0.68 + i * w;
-    addText(slide, String(i+1).padStart(2,"0"), {x,y:2.04,w:0.55,h:0.25,fontFace:FONT_MONO,fontSize:9,color:theme.primary}, meta);
-    slide.addShape(pptx.ShapeType.line, {x:x+0.02,y:2.55,w:w-0.23,h:0,line:{color:i===0?theme.primary:theme.border,width:2}});
+    if (isLabLight(theme)) {
+      // Numbered ring on a rule — the light-blue step marker.
+      if (i < steps.length - 1) slide.addShape(pptx.ShapeType.line, {x:x+0.5,y:2.32,w:w-0.56,h:0,line:{color:theme.border,width:1}});
+      slide.addShape(pptx.ShapeType.ellipse, {x,y:2.1,w:0.44,h:0.44,fill:{color:theme.surface},line:{color:i===0?theme.primary:theme.border,width:1.5}});
+      addText(slide, String(i+1), {x,y:2.1,w:0.44,h:0.44,fontFace:FONT_MONO,fontSize:11,bold:true,color:i===0?theme.primary:theme.muted,align:"center",valign:"mid"}, meta);
+    } else {
+      addText(slide, String(i+1).padStart(2,"0"), {x,y:2.04,w:0.55,h:0.25,fontFace:FONT_MONO,fontSize:9,color:theme.primary}, meta);
+      slide.addShape(pptx.ShapeType.line, {x:x+0.02,y:2.55,w:w-0.23,h:0,line:{color:i===0?theme.primary:theme.border,width:2}});
+    }
     addText(slide, s.title || "", {x,y:2.88,w:w-0.22,h:0.6,fontSize:15,bold:true,color:theme.text,fit:"shrink"}, meta);
     addText(slide, s.body || "", {x,y:3.75,w:w-0.25,h:1.85,fontSize:11.5,color:theme.muted,fit:"shrink"}, meta);
   });
 }
 
-export function renderArchitecture({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta);
+export function renderArchitecture({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
   const layers = spec.layers.slice(0, 4);
   const gap = 0.28;
   const w = (12.1 - gap * (layers.length - 1)) / layers.length;
@@ -223,15 +303,15 @@ export function renderArchitecture({ pptx, slide, spec, index, theme, meta }) {
     addText(slide, layer.title || `LAYER ${i+1}`, {x,y:1.8,w,h:0.3,fontFace:FONT_MONO,fontSize:9,color:theme.primary}, meta);
     (layer.nodes || []).slice(0,4).forEach((node,j) => {
       const y = 2.35 + j * 0.94;
-      panel(slide, pptx, theme, x, y, w, 0.7, j===0?theme.surface2:theme.surface);
+      panel(slide, pptx, theme, x, y, w, 0.7, j===0?theme.surface2:theme.surface, { box: true });
       addText(slide, typeof node === "string" ? node : node.label || "", {x:x+0.18,y:y+0.18,w:w-0.36,h:0.3,fontSize:12,bold:j===0,color:theme.text,align:"center",fit:"shrink"}, meta);
     });
     if (i < layers.length - 1) addText(slide, "→", {x:x+w+0.03,y:3.6,w:gap-0.05,h:0.4,fontSize:18,color:theme.primary,align:"center"}, meta);
   });
 }
 
-export function renderDemo({ pptx, slide, spec, index, theme, meta }) {
-  addBase(pptx, slide, spec, index, theme, meta);
+export function renderDemo({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
   panel(slide, pptx, theme, 0.6, 1.85, 3.45, 4.6, theme.surface);
   const flowLabel = theme.brand === "robo-university" ? "PATH" : theme.brand === "coop-lab" ? "BUILD" : theme.brand === "robo-coop" ? "SYNC" : "FLOW";
   addText(slide, flowLabel, {x:0.9,y:2.15,w:1,h:0.25,fontFace:FONT_MONO,fontSize:9,color:theme.primary}, meta);
@@ -240,11 +320,87 @@ export function renderDemo({ pptx, slide, spec, index, theme, meta }) {
   });
 
   const terminalFill = theme.terminal ? (theme.brand === "robo-lab" ? "060B18" : theme.surface2) : theme.surface2;
-  panel(slide, pptx, theme, 4.45, 1.85, 8.25, 4.6, terminalFill);
+  panel(slide, pptx, theme, 4.45, 1.85, 8.25, 4.6, terminalFill, { box: true });
   addText(slide, spec.screen.title || "SYSTEM OUTPUT", {x:4.8,y:2.12,w:4.8,h:0.3,fontFace:FONT_MONO,fontSize:9,color:theme.primary}, meta);
   (spec.screen.lines || []).slice(0,9).forEach((line,i) => {
     addText(slide, String(line), {x:4.82,y:2.7+i*0.37,w:7.4,h:0.28,fontFace:FONT_MONO,fontSize:9.5,color:i===0?theme.text:theme.muted,fit:"shrink"}, meta);
   });
+}
+
+const fontFor = (meta) => (meta.language === "ja" ? FONT_JA : FONT_LATIN);
+const noLine = { type: "none" };
+
+// Ruled table: no fills, mono header in primary over a primary rule, hairlines between rows,
+// first column bold primary. Works for every variant; it is the default table of robo-lab-light.
+export function renderTable({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
+  const cols = spec.columns.slice(0, 6);
+  const rows = spec.rows.slice(0, 8);
+  const x = 0.58, y = 1.95, w = 12.15;
+  const weights = cols.map((_, j) => (j === 0 ? 1.25 : 1));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const colW = weights.map((v) => (w * v) / sum);
+  const rowH = rows.length > 6 ? 0.42 : 0.5;
+  const rule = (color, pt) => ({ type: "solid", pt, color });
+  const header = cols.map((c) => ({
+    text: String(c),
+    options: {
+      fontFace: FONT_MONO, fontSize: 9.5, bold: true, color: theme.primary,
+      border: [noLine, noLine, rule(theme.primary, 1), noLine]
+    }
+  }));
+  const body = rows.map((r) => cols.map((_, j) => ({
+    text: String(r[j] ?? ""),
+    options: {
+      fontFace: fontFor(meta), fontSize: rows.length > 6 ? 11 : 12,
+      bold: j === 0, color: j === 0 ? theme.primary : theme.text,
+      border: [noLine, noLine, rule(theme.border, 0.75), noLine]
+    }
+  })));
+  slide.addTable([header, ...body], {
+    x, y, w, colW, rowH, valign: "middle", margin: [0.04, 0.1, 0.04, 0.02], autoPage: false
+  });
+  if (spec.note) addText(slide, spec.note, {
+    x, y: Math.min(6.35, y + rowH * (rows.length + 1) + 0.3), w, h: 0.35, fontSize: 11, color: theme.muted, fit: "shrink"
+  }, meta);
+}
+
+// Single-series bar chart: the highlighted values take the signal colour, the rest are context.
+// Values are labelled directly and the value axis is hidden.
+export function renderChart({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
+  const c = spec.chart || {};
+  const cats = (c.categories || []).slice(0, 8).map(String);
+  const vals = (c.values || []).slice(0, cats.length).map(Number);
+  const hi = new Set(c.highlight || []);
+  const signal = c.emphasis === "accent2" ? theme.accent2 : theme.primary;
+  const context = theme.context || theme.border;
+  const horizontal = (c.kind || "bar") === "bar";
+  const unit = String(c.unit || "").replace(/"/g, "");
+  const hasBody = Boolean(spec.body);
+  const w = hasBody ? 7.9 : 12.15;
+  slide.addChart(pptx.ChartType.bar, [{ name: c.series || "value", labels: cats, values: vals }], {
+    x: 0.5, y: 1.9, w, h: 4.7,
+    barDir: horizontal ? "bar" : "col",
+    barGapWidthPct: 45,
+    chartColors: vals.map((_, i) => (hi.size === 0 || hi.has(i) ? signal : context)),
+    showLegend: false, showTitle: false,
+    showValue: true, dataLabelPosition: "outEnd",
+    dataLabelFormatCode: unit ? `#,##0.##"${unit}"` : "#,##0.##",
+    dataLabelColor: theme.text, dataLabelFontSize: 12, dataLabelFontBold: true, dataLabelFontFace: fontFor(meta),
+    catAxisLabelColor: theme.text, catAxisLabelFontSize: 11.5, catAxisLabelFontFace: fontFor(meta),
+    catAxisLineShow: true, catAxisLineColor: theme.border,
+    catAxisOrientation: horizontal ? "maxMin" : "minMax",
+    valAxisHidden: true, valGridLine: { style: "none" },
+    plotArea: { fill: { color: theme.bg } },
+    chartArea: { fill: { color: theme.bg } }
+  });
+  if (hasBody) {
+    slide.addShape(pptx.ShapeType.line, { x: 8.75, y: 2.15, w: 0, h: 3.6, line: { color: theme.primary, width: 2.5 } });
+    addText(slide, spec.body, {
+      x: 9.05, y: 2.2, w: 3.65, h: 3.4, fontSize: 15, color: theme.text, valign: "mid", fit: "shrink"
+    }, meta);
+  }
 }
 
 export const RENDERERS = {
@@ -254,5 +410,7 @@ export const RENDERERS = {
   comparison: renderComparison,
   process: renderProcess,
   architecture: renderArchitecture,
-  demo: renderDemo
+  demo: renderDemo,
+  table: renderTable,
+  chart: renderChart
 };

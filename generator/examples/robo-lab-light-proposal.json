@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "title": "業務プロセスへのAI導入は、小さな検証から始めると判断が速くなる。",
+    "subtitle": "初回ディスカッション用のたたき台（サンプル）",
+    "brand": "robo-lab",
+    "preset": "robo-lab-light",
+    "author": "Robo Lab",
+    "language": "ja",
+    "footer": "DISCUSSION PAPER — SAMPLE",
+    "date": "YYYY-MM-DD"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "intent": "decide",
+      "archetype": "01",
+      "title": "業務プロセスへのAI導入は、小さな検証から始めると判断が速くなる。",
+      "subtitle": "初回ディスカッション用のたたき台（サンプル）",
+      "section": "COVER"
+    },
+    {
+      "type": "statement",
+      "intent": "decide",
+      "archetype": "02",
+      "title": "最初に決めるべきは、ツールではなく検証する業務の範囲である。",
+      "section": "SUMMARY",
+      "tag": "summary",
+      "body": "対象業務を一つに絞り、4〜6週間で効果と運用負荷を確かめてから広げる。",
+      "proof": "この順番にすると、投資判断に必要な根拠が早くそろい、現場の負担も見える。数値は面談後に先方のデータで置き換える。"
+    },
+    {
+      "type": "process",
+      "intent": "time",
+      "archetype": "37",
+      "title": "検証は4つの段階で進め、各段階の終わりに続けるかを決める。",
+      "section": "PLAN",
+      "tag": "phase_plan",
+      "steps": [
+        {
+          "title": "業務の棚卸し",
+          "body": "対象業務の手順・件数・所要時間を確認する。"
+        },
+        {
+          "title": "検証設計",
+          "body": "成功の基準と比べる指標を先に決める。"
+        },
+        {
+          "title": "試行",
+          "body": "限られた範囲で実際の業務に使う。"
+        },
+        {
+          "title": "評価と判断",
+          "body": "結果をもとに、広げる・直す・止めるを決める。"
+        }
+      ]
+    },
+    {
+      "type": "comparison",
+      "intent": "compare",
+      "archetype": "15",
+      "title": "進め方は3案あり、最初は範囲を絞る案Aが判断しやすい。",
+      "section": "OPTIONS",
+      "tag": "options",
+      "columns": [
+        {
+          "label": "案A · 推奨",
+          "title": "1業務で検証",
+          "points": [
+            "期間が短い",
+            "効果を測りやすい",
+            "現場の負担が小さい"
+          ]
+        },
+        {
+          "label": "案B",
+          "title": "部門単位で導入",
+          "points": [
+            "効果は大きい",
+            "準備に時間がかかる",
+            "運用ルールが先に必要"
+          ]
+        },
+        {
+          "label": "案C",
+          "title": "全社方針から策定",
+          "points": [
+            "方向はそろう",
+            "成果が見えるまで長い",
+            "現場の声が入りにくい"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "intent": "compare",
+      "archetype": "16",
+      "title": "時間がかかっているのは作成より確認の工程である。",
+      "section": "FINDING",
+      "tag": "time_by_step",
+      "chart": {
+        "kind": "bar",
+        "unit": "時間",
+        "categories": [
+          "受付",
+          "下書き作成",
+          "確認",
+          "承認"
+        ],
+        "values": [
+          2,
+          4,
+          9,
+          3
+        ],
+        "highlight": [
+          2
+        ]
+      },
+      "body": "確認の工程を軽くできれば、全体の時間がいちばん縮む。値は面談後に先方の実測で置き換える。",
+      "source": "サンプル値（実測ではない）"
+    },
+    {
+      "type": "metrics",
+      "intent": "decide",
+      "archetype": "05",
+      "title": "検証で見る指標は、時間・品質・負担の3つに絞る。",
+      "section": "METRICS",
+      "tag": "kpi",
+      "source": "指標の値は面談後に先方データで設定（このサンプルでは空欄）",
+      "metrics": [
+        {
+          "label": "TIME",
+          "value": "—",
+          "note": "1件あたりの処理時間"
+        },
+        {
+          "label": "QUALITY",
+          "value": "—",
+          "note": "差し戻し・修正の件数"
+        },
+        {
+          "label": "LOAD",
+          "value": "—",
+          "note": "担当者の確認にかかる時間"
+        }
+      ]
+    },
+    {
+      "type": "architecture",
+      "intent": "map",
+      "archetype": "41",
+      "title": "AIは既存の業務システムの間に入り、人の確認を残して動かす。",
+      "section": "SYSTEM",
+      "tag": "system_map",
+      "layers": [
+        {
+          "title": "INPUT",
+          "nodes": [
+            "申請・書類",
+            "メール"
+          ]
+        },
+        {
+          "title": "AI",
+          "nodes": [
+            "読み取り",
+            "下書き作成"
+          ]
+        },
+        {
+          "title": "HUMAN_IN_LOOP",
+          "nodes": [
+            "担当者の確認",
+            "承認"
+          ]
+        },
+        {
+          "title": "SYSTEM",
+          "nodes": [
+            "既存システム",
+            "記録"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "intent": "compare",
+      "archetype": "45",
+      "title": "段階ごとに担当と成果物を決めておけば、判断が止まらない。",
+      "section": "SCOPE",
+      "tag": "scope_table",
+      "columns": [
+        "段階",
+        "担当",
+        "成果物",
+        "判断すること"
+      ],
+      "rows": [
+        [
+          "業務の棚卸し",
+          "先方・Robo Lab",
+          "現状の業務フロー",
+          "対象業務を一つ選ぶ"
+        ],
+        [
+          "検証設計",
+          "Robo Lab",
+          "成功の基準と指標",
+          "試行に進むか"
+        ],
+        [
+          "試行",
+          "先方の担当チーム",
+          "試行の記録",
+          "続ける・直す・止める"
+        ],
+        [
+          "評価と判断",
+          "先方・Robo Lab",
+          "評価レポート",
+          "広げる範囲"
+        ]
+      ],
+      "note": "金額と期間は範囲が決まってから記入する。"
+    },
+    {
+      "type": "statement",
+      "intent": "decide",
+      "archetype": "03",
+      "title": "次回までに、対象業務と担当者を一つ決めていただきたい。",
+      "section": "NEXT",
+      "tag": "next_steps",
+      "body": "対象業務と窓口の方が決まれば、検証計画のたたき台を2週間でお出しできる。",
+      "proof": "金額と期間は範囲が決まってから一緒に詰める。"
+    }
+  ]
+}

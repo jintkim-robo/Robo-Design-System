@@ -414,6 +414,146 @@
           ]
         }
       }
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "purpose": "Lay out a small evidence table on one common basis, so rows can be read across and compared.",
+      "answers": "How do the items compare across the same attributes?",
+      "fields": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "maxChars": 95
+        },
+        "columns": {
+          "type": "array",
+          "required": true,
+          "minItems": 2,
+          "maxItems": 6
+        },
+        "rows": {
+          "type": "array",
+          "required": true,
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "note": {
+          "type": "string",
+          "required": false,
+          "maxWords": 40
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "bestFor": [
+        "evidence-to-implication tables",
+        "assumption lists",
+        "option scoring",
+        "scope and responsibility tables"
+      ],
+      "avoid": [
+        "more than 8 rows or 6 columns",
+        "prose paragraphs in cells",
+        "tables used where a chart shows the pattern faster"
+      ],
+      "example": {
+        "type": "table",
+        "title": "Each phase ends with a clear owner, output, and decision",
+        "section": "TABLE",
+        "columns": [
+          "PHASE",
+          "OWNER",
+          "OUTPUT",
+          "DECISION"
+        ],
+        "rows": [
+          [
+            "Map",
+            "Client + Robo Lab",
+            "Current workflow",
+            "Pick one process"
+          ],
+          [
+            "Prototype",
+            "Robo Lab",
+            "Working flow",
+            "Continue or stop"
+          ],
+          [
+            "Pilot",
+            "Client team",
+            "Measured results",
+            "Scale or adjust"
+          ]
+        ],
+        "note": "First column names the row; keep cells to a short phrase."
+      }
+    },
+    {
+      "id": "chart",
+      "label": "Chart",
+      "purpose": "Show one quantitative pattern with a bar chart, highlighting the value the title talks about.",
+      "answers": "What does the data show, and which value matters?",
+      "fields": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "maxChars": 95
+        },
+        "chart": {
+          "type": "object",
+          "required": true
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "maxWords": 45
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "bestFor": [
+        "ranking",
+        "before/after values",
+        "share of time or cost",
+        "gap to target"
+      ],
+      "avoid": [
+        "invented numbers",
+        "more than 8 categories",
+        "decorative charts without a claim"
+      ],
+      "example": {
+        "type": "chart",
+        "title": "Review time, not drafting, takes most of the cycle",
+        "section": "CHART",
+        "chart": {
+          "kind": "bar",
+          "unit": " h",
+          "categories": [
+            "Intake",
+            "Drafting",
+            "Review",
+            "Approval"
+          ],
+          "values": [
+            2,
+            4,
+            9,
+            3
+          ],
+          "highlight": [
+            2
+          ]
+        },
+        "body": "Illustrative values for the gallery only. Replace with measured data.",
+        "source": "Illustrative gallery data"
+      }
     }
   ]
 }

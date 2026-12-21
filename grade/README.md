@@ -20,7 +20,7 @@ blank / broken / dimensions / visual regression
 HTML + JSON report
 ```
 
-The gallery covers every semantic layout across every presentation variant. With 7 layouts and 4 variants, CI renders 28 slides.
+The gallery covers every semantic layout across every presentation variant (layouts × active variants in `contracts/variants.json`).
 
 ## Run locally
 

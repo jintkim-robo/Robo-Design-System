@@ -33,7 +33,8 @@
         },
         "preset": {
           "type": "string",
-          "default": "robo-lab-tech"
+          "default": "robo-lab-tech",
+          "description": "Variant id from contracts/variants.json. Use robo-lab-light for client-facing Robo Lab / Robo Co-op IT proposals."
         },
         "author": {
           "type": "string"
@@ -48,6 +49,22 @@
             "ja"
           ],
           "default": "en"
+        },
+        "footer": {
+          "type": "string",
+          "description": "robo-lab-light: deck label in the footer, e.g. \"DISCUSSION PAPER — <client>\". Defaults to meta.title."
+        },
+        "date": {
+          "type": "string",
+          "description": "robo-lab-light: date shown on the cover and after the footer label."
+        },
+        "internal": {
+          "type": "boolean",
+          "description": "robo-lab-light: marks an internal-only deck; the footer label turns Tech Orange."
+        },
+        "eyebrow": {
+          "type": "string",
+          "description": "robo-lab-light: mono eyebrow above the cover title."
         }
       }
     },
@@ -70,7 +87,9 @@
               "comparison",
               "process",
               "architecture",
-              "demo"
+              "demo",
+              "table",
+              "chart"
             ]
           },
           "title": {
@@ -79,6 +98,10 @@
           },
           "section": {
             "type": "string"
+          },
+          "tag": {
+            "type": "string",
+            "description": "robo-lab-light: top-left <tag/> label (lowercase, underscores). Defaults to the section."
           },
           "subtitle": {
             "type": "string"
@@ -106,6 +129,69 @@
           },
           "screen": {
             "type": "object"
+          },
+          "rows": {
+            "type": "array",
+            "description": "table: rows of cells (strings), same length as columns.",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "table: one short note under the table."
+          },
+          "chart": {
+            "type": "object",
+            "description": "chart: bar chart data.",
+            "required": [
+              "categories",
+              "values"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "column"
+                ],
+                "default": "bar"
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "unit": {
+                "type": "string",
+                "description": "Suffix for data labels, e.g. \" h\" or \"日\"."
+              },
+              "highlight": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "description": "Indexes of the values the title talks about."
+              },
+              "emphasis": {
+                "type": "string",
+                "enum": [
+                  "primary",
+                  "accent2"
+                ],
+                "default": "primary"
+              }
+            }
           }
         }
       }
