@@ -40,6 +40,19 @@ export function validateDeck(deck){
   if(!contract){errors.push(`Slide ${n}: unsupported type "${slide.type}".`);return;}
   for(const [field,rule] of Object.entries(contract.fields))validateField(slide[field],rule,`Slide ${n} ${field}`,errors,warnings);
 
+  if(slide.type==="chart"&&slide.chart&&typeof slide.chart==="object"){
+    const c=slide.chart,cats=c.categories,vals=c.values;
+    if(!Array.isArray(cats)||cats.length===0)errors.push(`Slide ${n} chart.categories: required, non-empty array.`);
+    if(!Array.isArray(vals)||vals.length===0)errors.push(`Slide ${n} chart.values: required, non-empty array.`);
+    else if(vals.some(v=>typeof v!=="number"||!Number.isFinite(v)))errors.push(`Slide ${n} chart.values: every value must be a finite number.`);
+    if(Array.isArray(cats)&&Array.isArray(vals)&&cats.length!==vals.length)errors.push(`Slide ${n} chart: categories (${cats.length}) and values (${vals.length}) differ in length.`);
+    if(Array.isArray(cats)&&cats.length>8)warnings.push(`Slide ${n} chart: ${cats.length} categories; only the first 8 are drawn.`);
+    if(c.kind!==undefined&&!["bar","column"].includes(c.kind))errors.push(`Slide ${n} chart.kind: must be "bar" or "column".`);
+  }
+  if(slide.type==="table"&&Array.isArray(slide.columns)&&Array.isArray(slide.rows)){
+    slide.rows.forEach((r,j)=>{if(!Array.isArray(r))errors.push(`Slide ${n} rows[${j}]: must be an array of cells.`);else if(r.length!==slide.columns.length)warnings.push(`Slide ${n} rows[${j}]: ${r.length} cells for ${slide.columns.length} columns.`);});
+  }
+
   let archetype=null;
   if(slide.intent!==undefined&&!INTENTS.has(slide.intent))errors.push(`Slide ${n}: unknown intent "${slide.intent}".`);
   if(slide.archetype!==undefined){
