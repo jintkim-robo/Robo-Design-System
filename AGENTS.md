@@ -64,7 +64,7 @@ Archetypes guide reasoning and composition. They do not replace the renderer con
 | `01` | `decide` | Section / navigation | `cover`, `statement` |
 | `02` | `decide` | Executive decision summary | `statement`, `comparison` |
 | `03` | `decide` | Decision close | `statement`, `process` |
-| `04` | `decide` | Repeatable catalog | `comparison` |
+| `04` | `decide` | Repeatable catalog | `comparison`, `table` |
 | `05` | `decide` | KPI timeline | `metrics`, `process` |
 | `06` | `decide` | Priority bubble map | `comparison`, `metrics` |
 | `07` | `decompose` | Waterfall bridge | `metrics`, `process` |
@@ -75,16 +75,16 @@ Archetypes guide reasoning and composition. They do not replace the renderer con
 | `12` | `decompose` | Formula driver tree | `architecture`, `metrics` |
 | `13` | `decompose` | Active vs waiting band | `metrics`, `comparison` |
 | `46` | `decompose` | Vertical issue tree | `architecture` |
-| `14` | `compare` | Aligned small multiples | `comparison`, `metrics` |
+| `14` | `compare` | Aligned small multiples | `comparison`, `metrics`, `chart` |
 | `15` | `compare` | Shared-process comparison | `comparison`, `process` |
-| `16` | `compare` | Common-scale structure | `comparison` |
+| `16` | `compare` | Common-scale structure | `comparison`, `chart` |
 | `17` | `compare` | Mirrored flow | `comparison`, `process` |
 | `18` | `compare` | Mirrored organization | `comparison`, `architecture` |
 | `19` | `compare` | Risk footprint map | `comparison`, `metrics` |
-| `45` | `compare` | Evidence-to-implication table | `comparison`, `statement` |
+| `45` | `compare` | Evidence-to-implication table | `comparison`, `statement`, `table` |
 | `20` | `change` | Anchored before / after | `comparison` |
 | `21` | `change` | Area recomposition | `comparison`, `metrics` |
-| `22` | `change` | Assumption shift table | `comparison`, `statement` |
+| `22` | `change` | Assumption shift table | `comparison`, `statement`, `table` |
 | `23` | `relationship` | Area-efficiency map | `metrics`, `comparison` |
 | `24` | `relationship` | Quantitative area grid | `metrics`, `comparison` |
 | `25` | `relationship` | Trajectory scatter | `metrics` |
@@ -184,6 +184,8 @@ A deck's `meta.brand` must match the selected variant's brand. Do not use one br
 | `process` | How does the work move from start to finish? | workflow; implementation; operating model; roadmap with ordered stages | title, steps |
 | `architecture` | What connects to what? | system architecture; agent workflow; data flow; operating stack | title, layers |
 | `demo` | What should the audience notice during the demo? | AI demo; agent run; automation walkthrough; product flow | title, steps, screen |
+| `table` | How do the items compare across the same attributes? | evidence-to-implication tables; assumption lists; option scoring; scope and responsibility tables | title, columns, rows |
+| `chart` | What does the data show, and which value matters? | ranking; before/after values; share of time or cost; gap to target | title, chart |
 
 ## Components
 | Component | Purpose | Constraints |

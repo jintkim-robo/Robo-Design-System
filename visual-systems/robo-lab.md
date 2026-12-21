@@ -24,7 +24,7 @@ The default for client-facing work: proposals, discussion papers, IT sales and p
 | Rule | `#B7CCDE` | Hairlines, inactive rings, table rules. |
 | Sunken | `#EAF4FC` | The one panel that needs a fill (lead node, screen). |
 | Emphasis | `#D15C34` | Tech Orange darkened for contrast on the light page. One emphasis per slide, or the internal-only footer label. |
-| Context | `#A9BFD3` | Bars and series that are context, not the point. |
+| Context | `#A9BFD3` | Bars and series that are context, not the point (`visual.context`). |
 
 Electric Cyan `#00C3FF` and Sky Blue `#65B2F5` are too light for text on this page; use them only as thin lines or chart fills next to a label.
 
@@ -40,7 +40,7 @@ Electric Cyan `#00C3FF` and Sky Blue `#65B2F5` are too light for text on this pa
 
 - Prefer hairline rules, numbered rings and whitespace to filled boxes. A panel is a rule with a short Primary lead, not a card.
 - Steps are numbered rings on a line; the active step is Primary, the rest are Rule-coloured.
-- Tables and charts are not generated yet; when adding them by hand:
+- Tables and charts come from the `table` and `chart` layouts in the generator:
 - Tables have no fills: a Primary rule under a mono header, Rule-coloured hairlines between rows, the first column bold Primary.
 - Charts: one Primary series for the point, Context grey-blue for the rest, Tech Orange only for the single bar or point the title talks about. Label values directly; hide the value axis.
 - Internal-only decks set `meta.internal: true`; the footer label turns Tech Orange so they are not mistaken for client copies.

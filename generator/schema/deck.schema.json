@@ -87,7 +87,9 @@
               "comparison",
               "process",
               "architecture",
-              "demo"
+              "demo",
+              "table",
+              "chart"
             ]
           },
           "title": {
@@ -127,6 +129,69 @@
           },
           "screen": {
             "type": "object"
+          },
+          "rows": {
+            "type": "array",
+            "description": "table: rows of cells (strings), same length as columns.",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "table: one short note under the table."
+          },
+          "chart": {
+            "type": "object",
+            "description": "chart: bar chart data.",
+            "required": [
+              "categories",
+              "values"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "column"
+                ],
+                "default": "bar"
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "unit": {
+                "type": "string",
+                "description": "Suffix for data labels, e.g. \" h\" or \"日\"."
+              },
+              "highlight": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "description": "Indexes of the values the title talks about."
+              },
+              "emphasis": {
+                "type": "string",
+                "enum": [
+                  "primary",
+                  "accent2"
+                ],
+                "default": "primary"
+              }
+            }
           }
         }
       }

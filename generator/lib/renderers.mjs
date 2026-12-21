@@ -327,6 +327,82 @@ export function renderDemo({ pptx, slide, spec, index, theme, meta, total }) {
   });
 }
 
+const fontFor = (meta) => (meta.language === "ja" ? FONT_JA : FONT_LATIN);
+const noLine = { type: "none" };
+
+// Ruled table: no fills, mono header in primary over a primary rule, hairlines between rows,
+// first column bold primary. Works for every variant; it is the default table of robo-lab-light.
+export function renderTable({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
+  const cols = spec.columns.slice(0, 6);
+  const rows = spec.rows.slice(0, 8);
+  const x = 0.58, y = 1.95, w = 12.15;
+  const weights = cols.map((_, j) => (j === 0 ? 1.25 : 1));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const colW = weights.map((v) => (w * v) / sum);
+  const rowH = rows.length > 6 ? 0.42 : 0.5;
+  const rule = (color, pt) => ({ type: "solid", pt, color });
+  const header = cols.map((c) => ({
+    text: String(c),
+    options: {
+      fontFace: FONT_MONO, fontSize: 9.5, bold: true, color: theme.primary,
+      border: [noLine, noLine, rule(theme.primary, 1), noLine]
+    }
+  }));
+  const body = rows.map((r) => cols.map((_, j) => ({
+    text: String(r[j] ?? ""),
+    options: {
+      fontFace: fontFor(meta), fontSize: rows.length > 6 ? 11 : 12,
+      bold: j === 0, color: j === 0 ? theme.primary : theme.text,
+      border: [noLine, noLine, rule(theme.border, 0.75), noLine]
+    }
+  })));
+  slide.addTable([header, ...body], {
+    x, y, w, colW, rowH, valign: "middle", margin: [0.04, 0.1, 0.04, 0.02], autoPage: false
+  });
+  if (spec.note) addText(slide, spec.note, {
+    x, y: Math.min(6.35, y + rowH * (rows.length + 1) + 0.3), w, h: 0.35, fontSize: 11, color: theme.muted, fit: "shrink"
+  }, meta);
+}
+
+// Single-series bar chart: the highlighted values take the signal colour, the rest are context.
+// Values are labelled directly and the value axis is hidden.
+export function renderChart({ pptx, slide, spec, index, theme, meta, total }) {
+  addBase(pptx, slide, spec, index, theme, meta, false, total);
+  const c = spec.chart || {};
+  const cats = (c.categories || []).slice(0, 8).map(String);
+  const vals = (c.values || []).slice(0, cats.length).map(Number);
+  const hi = new Set(c.highlight || []);
+  const signal = c.emphasis === "accent2" ? theme.accent2 : theme.primary;
+  const context = theme.context || theme.border;
+  const horizontal = (c.kind || "bar") === "bar";
+  const unit = String(c.unit || "").replace(/"/g, "");
+  const hasBody = Boolean(spec.body);
+  const w = hasBody ? 7.9 : 12.15;
+  slide.addChart(pptx.ChartType.bar, [{ name: c.series || "value", labels: cats, values: vals }], {
+    x: 0.5, y: 1.9, w, h: 4.7,
+    barDir: horizontal ? "bar" : "col",
+    barGapWidthPct: 45,
+    chartColors: vals.map((_, i) => (hi.size === 0 || hi.has(i) ? signal : context)),
+    showLegend: false, showTitle: false,
+    showValue: true, dataLabelPosition: "outEnd",
+    dataLabelFormatCode: unit ? `#,##0.##"${unit}"` : "#,##0.##",
+    dataLabelColor: theme.text, dataLabelFontSize: 12, dataLabelFontBold: true, dataLabelFontFace: fontFor(meta),
+    catAxisLabelColor: theme.text, catAxisLabelFontSize: 11.5, catAxisLabelFontFace: fontFor(meta),
+    catAxisLineShow: true, catAxisLineColor: theme.border,
+    catAxisOrientation: horizontal ? "maxMin" : "minMax",
+    valAxisHidden: true, valGridLine: { style: "none" },
+    plotArea: { fill: { color: theme.bg } },
+    chartArea: { fill: { color: theme.bg } }
+  });
+  if (hasBody) {
+    slide.addShape(pptx.ShapeType.line, { x: 8.75, y: 2.15, w: 0, h: 3.6, line: { color: theme.primary, width: 2.5 } });
+    addText(slide, spec.body, {
+      x: 9.05, y: 2.2, w: 3.65, h: 3.4, fontSize: 15, color: theme.text, valign: "mid", fit: "shrink"
+    }, meta);
+  }
+}
+
 export const RENDERERS = {
   cover: renderCover,
   statement: renderStatement,
@@ -334,5 +410,7 @@ export const RENDERERS = {
   comparison: renderComparison,
   process: renderProcess,
   architecture: renderArchitecture,
-  demo: renderDemo
+  demo: renderDemo,
+  table: renderTable,
+  chart: renderChart
 };

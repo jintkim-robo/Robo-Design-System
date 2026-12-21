@@ -14,6 +14,8 @@ Choose the layout from the question the slide must answer. Do not choose a layou
 | timeline | What happens when? | chronological milestones |
 | dashboard | What is the operating state? | metrics + status + actions |
 | demo | What should the audience notice in a product flow? | screen/action/result |
+| table | How do the items compare across the same attributes? | ruled table, ≤6 columns × ≤8 rows + one note |
+| chart | What does the data show, and which value matters? | one bar series, highlighted value + one takeaway |
 
 ## Composition rules
 
